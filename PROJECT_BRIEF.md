@@ -48,6 +48,13 @@ Two rules the design must keep:
 
 Each ends with a three line "Say it like a TPM" summary.
 
+## Notes for the labs
+
+1. Run one lab per session turn, with Docker Compose by default.
+2. Lab 1: build the request path from the code and tests, and mark anything inferred. Draft the request flow diagram here and reuse it in the extras.
+3. Lab 2: port 8081 is private under Docker, so prove the new endpoint exists with a service test or `docker compose exec`. It takes two deploys: the service, then Gatekeeper. Afterwards, move the "not on the allowlist" check in `labs/requests.hurl` to another unlisted path. It ships as 1.2.0, which is also the first real test of the build cache fallback.
+4. Lab 4: also change the token's payload (for example `accountId`) and encode it again. The saved check only adds a character to the signature.
+
 ## Extras
 
 Glossary and request flow diagram in the README, five quiz questions with hidden answers, and a list of questions to ask a proxy team.
@@ -64,3 +71,5 @@ Glossary and request flow diagram in the README, five quiz questions with hidden
 8. What is the plan for changing the signing secret (key rotation)?
 9. What is the release cadence and rollback plan?
 10. What stops another system on the same network from calling the service with a made up identity header? Examples of controls: network policy, mutual TLS, or the service checking the token itself.
+11. Who updates the base images, and how often?
+12. Can one request be followed from the gateway to the service? Neither log line records a shared request ID today.
