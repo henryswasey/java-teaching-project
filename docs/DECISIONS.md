@@ -10,6 +10,8 @@ Newest first.
 4. JAR files have fixed names, so run commands do not change between releases.
 5. `/v1` is deprecated on 2026-11-29 with a sunset of 2027-05-31, about six months of overlap. Header formats follow RFC 9745 (Deprecation) and RFC 8594 (Sunset), and `Link` with `successor-version` points to the replacement.
 6. The headers are added in one interceptor, so errors under `/v1` carry them too.
+7. Release notes come from the changelog section as it was at the tag, so the two cannot disagree.
+8. If a release build fails for an outside reason, rerun it on the same commit. Never tag a commit without a passing build.
 
 ## 2026-11-29: Identity headers
 

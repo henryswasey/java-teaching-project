@@ -6,9 +6,9 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 7 complete. `v1.0.0` is tagged. Main is at `1.1.0-SNAPSHOT` with `/v2` added and `/v1` deprecated (sunset 2027-05-31).
+- **Phase:** Build step 8 complete. `v1.0.0` and `v1.1.0` are tagged and have GitHub release pages, with `v1.1.0` as Latest. Main is at `1.2.0-SNAPSHOT`. `/v1` is deprecated with a sunset of 2027-05-31.
 - **Still owed:** Docker Compose must keep port 8081 private, because the service trusts the identity header from anyone who can reach it.
-- **Next action:** Build step 8, after the learner confirms.
+- **Next action:** Build step 9, after the learner confirms.
 
 ## Design
 

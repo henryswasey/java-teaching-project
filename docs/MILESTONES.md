@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 8, release 1.1.0
+
+Released `v1.1.0` and published release pages for both versions. The first GitHub build of the release commit failed because Maven Central refused downloads with status 429. A rerun of the same commit passed, and only then was it tagged.
+
 ## 2026-11-29: Build step 7, second API version
 
 Tagged `v1.0.0` after its GitHub build passed. Added `/v2` with the renamed `ownerTeam` field and deprecation headers on `/v1`, with seven new tests. Checked both versions through Gatekeeper on the running apps.
