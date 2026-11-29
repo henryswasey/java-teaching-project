@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Personal data and logs
+data/
+logs/
+*.log
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
