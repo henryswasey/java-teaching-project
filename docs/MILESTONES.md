@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 10, Docker Compose
+
+Added the Dockerfile and Compose file. With the containers running, 14 lab requests passed through Gatekeeper, direct calls from the Mac to port 8081 failed to connect, and a call from inside the network with a made up account header still got 200. Blanked the sample secret.
+
 ## 2026-11-29: Build step 9, lab checks
 
 Added Hurl checks for labs 1 to 5 and for the direct bypass. With both apps running, 14 lab requests and 2 bypass requests passed. A deliberately wrong expectation failed, and no token appeared in the detailed log. Also changed the build cache to fall back to the most recent one.

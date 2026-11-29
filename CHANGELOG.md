@@ -7,6 +7,11 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 ### Added
 
 - Repeatable lab checks in `labs/`, run with Hurl.
+- Docker Compose setup that publishes only Gatekeeper, and only to this computer.
+
+### Security
+
+- The sample secret in `.env.example` is now blank. The old sample value was long enough for Gatekeeper to accept if copied unchanged.
 
 ## [1.1.0] - 2026-11-29
 

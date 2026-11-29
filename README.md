@@ -73,6 +73,39 @@ The mock login asks for **no password**, so Gatekeeper only accepts calls from y
 
 [`allowlist.yml`](gatekeeper/src/main/resources/allowlist.yml) lists each permitted method and path, plus the tool an agent needs. Anything else gets 403 with the reason. The file is packaged inside the JAR, so a change takes effect after you rebuild and restart Gatekeeper.
 
+## Run with Docker Compose
+
+This starts both apps in containers. Only Gatekeeper is reachable from your computer. You need Docker running.
+
+Once, create a local secret. This replaces any `.env` file you already have:
+
+```bash
+printf 'GATEKEEPER_JWT_SECRET=%s\n' "$(openssl rand -hex 32)" > .env
+```
+
+Build the JARs, then start the containers. Stop any copies started with `java -jar` first.
+
+```bash
+./mvnw clean verify
+```
+
+```bash
+docker compose up -d --build --wait
+```
+
+Read Gatekeeper's request log with `docker compose logs gatekeeper`. Stop everything with:
+
+```bash
+docker compose down
+```
+
+| Check | With `java -jar` | With Docker Compose |
+|---|---|---|
+| `hurl --test labs/requests.hurl` | Passes | Passes (add `--retry 20` if run right after startup) |
+| `hurl --test labs/bypass.hurl` | Passes: the bypass works | Fails to connect: port 8081 is private |
+
+A private port is **not** full protection. Any container on the same network can still call the service with a made up `X-Account-Id`. A real system needs another control, such as network policy, mutual TLS or the service checking the token itself.
+
 ## Run the lab checks
 
 The checks use [Hurl](https://hurl.dev), which sends requests and compares each response with what is expected. On a Mac, install it with `brew install hurl`.
@@ -108,6 +141,7 @@ Every `/v1` response from the tool service carries `Deprecation`, `Sunset` and `
 | `gatekeeper/` | The security proxy module |
 | `service/` | The tool service module |
 | `labs/` | Repeatable checks for the lab scenarios |
+| `Dockerfile`, `compose.yaml` | Run both apps in containers |
 | [CHANGELOG.md](CHANGELOG.md) | Changes by release |
 | [docs/MILESTONES.md](docs/MILESTONES.md) | Completed work |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents working in this repo |

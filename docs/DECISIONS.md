@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 2026-11-29: Docker Compose
+
+| Option for building images | Verdict |
+|---|---|
+| A Dockerfile that copies the JAR built by Maven onto a Java 21 runtime image | Chosen. Short and easy to explain |
+| A multi-stage Dockerfile that also runs the Maven build | Passed over. One command, but slower, and it downloads libraries again |
+| `./mvnw spring-boot:build-image` | Passed over. No Dockerfile, but it hides the steps and needs a separate builder image |
+| Jib | Passed over. Another build plugin to learn |
+
+1. Base image: `eclipse-temurin:21-jre`, pinned by digest, so it changes only on purpose. Updating it, including for security fixes, is then a deliberate task.
+2. Containers run as a user that is not root.
+3. Only Gatekeeper publishes a port, on 127.0.0.1. Inside containers it listens on 0.0.0.0. The service also listens on all addresses of its container, and is private because its port is not published.
+4. The secret comes from `.env`, which Git and the image build both ignore. It is passed to Gatekeeper as an environment variable, which is acceptable for teaching. People who can control Docker can read it.
+5. `.env.example` is blank, so copying it unchanged cannot start Gatekeeper with a published secret.
+6. Only the tool service has a health check. Gatekeeper has no health endpoint, so the lab checks retry while it starts.
+
 ## 2026-11-29: Tool for lab checks
 
 | Option | Verdict |

@@ -6,9 +6,11 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 9 complete. Lab checks in `labs/` pass against the running apps. `v1.1.0` is the latest release, and main is at `1.2.0-SNAPSHOT`.
-- **Still owed:** Docker Compose must keep port 8081 private, because the service trusts the identity header from anyone who can reach it.
-- **Next action:** Build step 10, after the learner confirms.
+- **Phase:** All ten build steps are complete. Docker Compose publishes only Gatekeeper. `v1.1.0` is the latest release, and main is at `1.2.0-SNAPSHOT`.
+- **To confirm:** the build cache now has a fallback. Check that the next build after a `pom.xml` change reports a restored cache.
+- **Known limit:** containers on the same network can still call the service with a made up identity header.
+- **Measured:** rebuilding, testing and restarting Gatekeeper, then passing all lab checks, took 16.5 seconds on the development Mac, with no code change. Review and approval time is not included.
+- **Next action:** Lab scenario 1, after the learner confirms.
 
 ## Design
 
@@ -34,8 +36,6 @@ Two rules the design must keep:
 8. Release `v1.1.0` and publish GitHub releases for both tags, with changelog entries that map features to versions. `v2.0.0` is saved for the release that removes `/v1`.
 9. Add repeatable lab checks (`labs/requests.hurl`).
 10. Add Docker Compose.
-
-Notes for step 10: Docker Desktop must be running. Inside its container, Gatekeeper needs `SERVER_ADDRESS=0.0.0.0`. Publish it as `127.0.0.1:8080:8080`, because the login has no password. Do not publish port 8081. Set `TOOL_SERVICE_URL` to the service's container name, and load the secret from `.env`. Choose base images under the tool rule, and decide which address the service listens on.
 
 ## Lab scenarios
 

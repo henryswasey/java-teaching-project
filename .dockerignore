@@ -1,0 +1,4 @@
+# Send Docker only what the images need. Everything else, including .env, stays out.
+*
+!gatekeeper/target/gatekeeper.jar
+!service/target/service.jar

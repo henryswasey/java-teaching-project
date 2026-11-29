@@ -1,0 +1,35 @@
+# Starts both apps with one command:  docker compose up -d --build --wait
+name: gatekeeper
+
+services:
+  tool-service:
+    build:
+      context: .
+      args:
+        APP: service
+    # No "ports" section on purpose. The service is not reachable from your computer,
+    # only from other containers on this private network.
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8081/actuator/health"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  gatekeeper:
+    build:
+      context: .
+      args:
+        APP: gatekeeper
+    ports:
+      # Published to this computer only, because the mock login has no password.
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Compose reads .env. It refuses to start if the secret is missing.
+      GATEKEEPER_JWT_SECRET: ${GATEKEEPER_JWT_SECRET:?Set GATEKEEPER_JWT_SECRET in a .env file}
+      # Inside a container, listen on all of its network addresses, or the published port cannot reach the app.
+      SERVER_ADDRESS: 0.0.0.0
+      # Containers find each other by service name.
+      TOOL_SERVICE_URL: http://tool-service:8081
+    depends_on:
+      tool-service:
+        condition: service_healthy
