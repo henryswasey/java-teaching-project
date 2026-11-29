@@ -6,8 +6,9 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 2 complete. The tool service answers `/v1/runbooks/{id}` and a health check. Gatekeeper has no features yet.
-- **Next action:** Build step 3, after the learner confirms.
+- **Phase:** Build step 3 complete. Gatekeeper forwards `/v1/**` to the tool service and logs each request. No token check or allowlist yet.
+- **Open for step 6:** the service's error messages are not included in responses. The 422 response must return "missing claim" on purpose, with a test for the text.
+- **Next action:** Build step 4, after the learner confirms.
 
 ## Design
 

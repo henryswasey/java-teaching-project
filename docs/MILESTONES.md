@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 3, first route
+
+Added one Gateway route, a request log filter and two routing tests that use a stand-in service. A call through port 8080 returned the same runbook as a direct call to 8081, and Gatekeeper logged it.
+
 ## 2026-11-29: Build step 2, tool service
 
 Added the version 1 runbook endpoint on port 8081, a health check through Actuator, three API tests and a GitHub Actions build. Called the running service directly and got the expected 200 and 404 results.

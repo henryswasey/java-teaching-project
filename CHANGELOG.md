@@ -10,3 +10,5 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Maven wrapper, so everyone builds with the same Maven version.
 - Tool service on port 8081 with `GET /v1/runbooks/{id}` and a health check.
 - GitHub Actions workflow that builds and tests each push.
+- Gatekeeper on port 8080 with one route that forwards `/v1/**` to the tool service.
+- Request log line with method, path and status.

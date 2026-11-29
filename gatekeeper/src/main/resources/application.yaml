@@ -1,3 +1,19 @@
 spring:
   application:
     name: gatekeeper
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # One route: a rule that says which requests go where.
+            - id: tool-service
+              # Destination. Uses TOOL_SERVICE_URL if it is set, otherwise the local address.
+              uri: ${TOOL_SERVICE_URL:http://localhost:8081}
+              predicates:
+                # Match rule: only paths that start with /v1/
+                - Path=/v1/**
+
+# Callers use Gatekeeper on 8080.
+server:
+  port: 8080
