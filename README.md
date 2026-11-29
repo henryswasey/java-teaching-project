@@ -45,12 +45,10 @@ Press Ctrl+C in the first terminal to stop it.
 Leave the tool service running. In a second terminal, set a random signing secret and start Gatekeeper. It refuses to start without one.
 
 ```bash
-export GATEKEEPER_JWT_SECRET="$(openssl rand -hex 32)"
+GATEKEEPER_JWT_SECRET="$(openssl rand -hex 32)" java -jar gatekeeper/target/gatekeeper.jar
 ```
 
-```bash
-java -jar gatekeeper/target/gatekeeper.jar
-```
+Start it only once. `Port 8080 was already in use` usually means a copy is already running.
 
 In a third terminal, log in as a pretend agent and keep the token:
 

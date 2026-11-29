@@ -51,3 +51,16 @@ Each ends with a three line "Say it like a TPM" summary.
 ## Extras
 
 Glossary and request flow diagram in the README, five quiz questions with hidden answers, and a list of questions to ask a proxy team.
+
+### Questions collected so far
+
+1. Who owns allowlist requests, and how long do they take?
+2. Who approves an agent's access to a tool?
+3. How do consumers learn about changes?
+4. How are token claims governed when a new data source arrives?
+5. Where should a missing claim be caught: when the token is issued, at the gateway or in the service?
+6. Does a service need the forwarded `Authorization` header?
+7. Which `ERROR` lines in the logs are expected?
+8. What is the plan for changing the signing secret (key rotation)?
+9. What is the release cadence and rollback plan?
+10. What stops another system on the same network from calling the service with a made up identity header? Examples of controls: network policy, mutual TLS, or the service checking the token itself.
