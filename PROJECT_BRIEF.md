@@ -6,11 +6,10 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 4 complete. Gatekeeper issues mock tokens, returns 401 for bad or expired ones, forwards `/v1/**` and logs each request with its decision. No allowlist or claim checks yet.
-- **Open for step 5:** the request log must record the allowlist decision and reason.
+- **Phase:** Build step 5 complete. Gatekeeper checks tokens (401), enforces `allowlist.yml` (403 with reason), forwards the rest and logs each decision. No identity headers or claim checks yet.
 - **Open for step 6:** the service's error messages are not included in responses. The 422 response must return "missing claim" on purpose, with a test for the text.
 - **Open for step 6:** `agent-acquired` currently gets through, by design, until claim checks exist.
-- **Next action:** Build step 5, after the learner confirms.
+- **Next action:** Build step 6, after the learner confirms.
 
 ## Design
 

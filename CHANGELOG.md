@@ -14,3 +14,5 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Request log line with user, method, path, status, decision and reason.
 - Mock `POST /login` that returns a signed token (JWT) for three test users.
 - Token checks: requests without a valid, unexpired token get 401.
+- Allowlist in `allowlist.yml`: unlisted requests, and agents not approved for a tool, get 403 with the reason.
+- Test user `agent-tickets-only`.

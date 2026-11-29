@@ -2,6 +2,7 @@ package com.example.gatekeeper.gatekeeper;
 
 import java.security.Principal;
 
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,13 +16,16 @@ import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.security.web.server.ServerAuthenticationEntryPoint;
 import org.springframework.web.server.WebFilter;
 
+import tools.jackson.databind.json.JsonMapper;
+
 // Who gets in.
 @Configuration
+@EnableConfigurationProperties(AllowlistProperties.class)
 @EnableWebFluxSecurity
 public class SecurityConfig {
 
     @Bean
-    SecurityWebFilterChain security(ServerHttpSecurity http) {
+    SecurityWebFilterChain security(ServerHttpSecurity http, AllowlistProperties allowlist, JsonMapper json) {
         // Runs when a caller is not authenticated: note why for the log,
         // then send the standard 401 response.
         ServerAuthenticationEntryPoint standard401 = new BearerTokenServerAuthenticationEntryPoint();
@@ -50,6 +54,8 @@ public class SecurityConfig {
                         .jwt(Customizer.withDefaults()))
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(logged401))
                 .addFilterBefore(rememberUser, SecurityWebFiltersOrder.AUTHORIZATION)
+                // After the token check: apply the allowlist.
+                .addFilterAfter(new AllowlistFilter(allowlist, json), SecurityWebFiltersOrder.AUTHORIZATION)
                 .build();
     }
 }

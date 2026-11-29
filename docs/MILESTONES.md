@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 5, allowlist
+
+Added `allowlist.yml` and a 403 response that states the reason. Updated four tests that now get 403 for unlisted paths and added six tests. On the running app, one allowed request got 200, three blocked ones got 403, and a request with no token got 401.
+
 ## 2026-11-29: Build step 4, login and token checks
 
 Added the mock login, token validation, the caller and decision in the request log, and 11 security tests. On the running app, a good token got 200, and missing, expired and altered tokens got 401.

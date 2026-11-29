@@ -1,0 +1,10 @@
+# What Gatekeeper lets through. Anything not listed here is blocked.
+# Each entry needs all three values:
+#   method: the kind of request, such as GET
+#   path:   the address pattern. {id} stands for exactly one section.
+#   tool:   the tool an agent's token must list in its "scopes" claim
+allowlist:
+  endpoints:
+    - method: GET
+      path: /v1/runbooks/{id}
+      tool: read_runbook

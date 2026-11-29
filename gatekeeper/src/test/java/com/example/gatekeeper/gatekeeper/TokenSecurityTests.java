@@ -29,8 +29,8 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-// The paths used here match no route, so no tool service is needed:
-// 401 means "turned away", and 404 means "token accepted, but nothing is there".
+// The path used here is not on the allowlist, so no tool service is needed:
+// 401 means "token rejected", and 403 means "token accepted, then blocked by the allowlist".
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ExtendWith(OutputCaptureExtension.class)
 class TokenSecurityTests {
@@ -79,7 +79,7 @@ class TokenSecurityTests {
 
     @Test
     void aValidTokenGetsPastSecurity() {
-        callWith(tokenFor("agent-alpha")).expectStatus().isNotFound();
+        callWith(tokenFor("agent-alpha")).expectStatus().isForbidden();
     }
 
     @Test
@@ -131,7 +131,7 @@ class TokenSecurityTests {
     void theAcquiredAgentGetsAValidTokenWithNoAccountId() {
         String token = tokenFor("agent-acquired");
         assertThat(payloadOf(token)).doesNotContain("accountId");
-        callWith(token).expectStatus().isNotFound();
+        callWith(token).expectStatus().isForbidden();
     }
 
     @Test
@@ -141,8 +141,8 @@ class TokenSecurityTests {
 
     @Test
     void theLogNamesTheCaller(CapturedOutput output) {
-        callWith(tokenFor("agent-alpha")).expectStatus().isNotFound();
-        assertThat(output).contains("user=agent-alpha method=GET path=/probe status=404 decision=allowed");
+        callWith(tokenFor("agent-alpha")).expectStatus().isForbidden();
+        assertThat(output).contains("user=agent-alpha method=GET path=/probe status=403 decision=blocked");
     }
 
     @Test

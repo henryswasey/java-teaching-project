@@ -6,7 +6,7 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Build step 4 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, forwards `/v1/` requests and logs each one. It does **not** enforce an allowlist or check claims yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Build step 5 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, forwards the rest and logs each request. It does **not** pass identity to the service or check for missing claims yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 
 ## Build
 
@@ -63,8 +63,13 @@ The mock login asks for **no password**, so Gatekeeper only accepts calls from y
 | Test user | What it shows |
 |---|---|
 | `agent-alpha` | A complete token |
+| `agent-tickets-only` | A valid token that is not approved for `read_runbook` (403) |
 | `agent-acquired` | A valid token with no `accountId` |
 | `agent-expired` | A token that is already expired |
+
+### The allowlist
+
+[`allowlist.yml`](gatekeeper/src/main/resources/allowlist.yml) lists each permitted method and path, plus the tool an agent needs. Anything else gets 403 with the reason. The file is packaged inside the JAR, so a change takes effect after you rebuild and restart Gatekeeper.
 
 ## Contents
 

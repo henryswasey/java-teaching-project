@@ -34,6 +34,8 @@ public class LoginController {
     private static final Map<String, TestUser> USERS = Map.of(
             // A complete, approved agent.
             "agent-alpha", new TestUser("acct-100", List.of("read_runbook", "create_ticket"), Duration.ofMinutes(15)),
+            // Approved to create tickets, but not to read runbooks.
+            "agent-tickets-only", new TestUser("acct-100", List.of("create_ticket"), Duration.ofMinutes(15)),
             // Imagine this agent came from an acquired company: no accountId in its data.
             "agent-acquired", new TestUser(null, List.of("read_runbook"), Duration.ofMinutes(15)),
             // Gets a token that expired an hour ago, for the bad token lab.

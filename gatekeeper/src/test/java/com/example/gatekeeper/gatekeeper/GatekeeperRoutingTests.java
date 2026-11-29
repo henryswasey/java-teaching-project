@@ -1,6 +1,7 @@
 package com.example.gatekeeper.gatekeeper;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -15,8 +16,12 @@ import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -24,6 +29,7 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 
 // Starts Gatekeeper on a random free port, with a stand-in for the tool service.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ExtendWith(OutputCaptureExtension.class)
 class GatekeeperRoutingTests {
 
     // Every path the stand-in service receives is recorded here.
@@ -89,12 +95,53 @@ class GatekeeperRoutingTests {
         assertThat(received).containsExactly("/v1/runbooks/restart-service");
     }
 
-    @Test
-    void doesNotForwardUnmatchedRequests() {
-        client.get().uri("/actuator/health")
-                .headers(headers -> headers.setBearerAuth(tokenFor("agent-alpha")))
+    // Sends a request as the given agent and expects a 403 that never reaches the service.
+    private void expectBlocked(HttpMethod method, String path, String agent, String message) {
+        client.method(method).uri(path)
+                .headers(headers -> headers.setBearerAuth(tokenFor(agent)))
                 .exchange()
-                .expectStatus().isNotFound();
+                .expectStatus().isForbidden()
+                .expectBody().jsonPath("$.message").isEqualTo("Blocked by Gatekeeper. " + message);
         assertThat(received).isEmpty();
+    }
+
+    @Test
+    void blocksAPathThatIsNotListed() {
+        expectBlocked(HttpMethod.GET, "/actuator/health", "agent-alpha",
+                "Endpoint is not on the allowlist: GET /actuator/health");
+    }
+
+    // The route matches /v1/**, but a route is not permission.
+    @Test
+    void blocksAnUnlistedPathEvenWhenARouteMatches(CapturedOutput output) {
+        expectBlocked(HttpMethod.GET, "/v1/runbooks/restart-service/history", "agent-alpha",
+                "Endpoint is not on the allowlist: GET /v1/runbooks/restart-service/history");
+        assertThat(output).contains("user=agent-alpha method=GET path=/v1/runbooks/restart-service/history "
+                + "status=403 decision=blocked reason=\"Endpoint is not on the allowlist");
+    }
+
+    @Test
+    void blocksAListedPathUsedWithAnotherMethod() {
+        expectBlocked(HttpMethod.DELETE, "/v1/runbooks/restart-service", "agent-alpha",
+                "Endpoint is not on the allowlist: DELETE /v1/runbooks/restart-service");
+    }
+
+    @Test
+    void blocksAnAgentThatIsNotApprovedForTheTool() {
+        expectBlocked(HttpMethod.GET, "/v1/runbooks/restart-service", "agent-tickets-only",
+                "Agent is not approved for the tool: read_runbook");
+    }
+
+    // The token check comes first, so a stranger learns nothing about the allowlist.
+    @Test
+    void asksForATokenBeforeApplyingTheAllowlist() {
+        client.get().uri("/not-listed").exchange().expectStatus().isUnauthorized();
+        assertThat(received).isEmpty();
+    }
+
+    @Test
+    void refusesAHalfWrittenAllowlistEntry() {
+        assertThatThrownBy(() -> new AllowlistProperties.Endpoint("GET", "/v1/things", null))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

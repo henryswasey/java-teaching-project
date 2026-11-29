@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-11-29: Allowlist
+
+| Option | Verdict |
+|---|---|
+| A small filter inside Spring Security that reads `allowlist.yml` | Chosen. One place holds the rules and gives each 403 its reason |
+| Gateway route predicates as the allowlist | Passed over. An unlisted path would get 404, with no reason, and tool approval would live elsewhere |
+| Spring Security path rules written in Java | Passed over. Changing the list would mean changing code |
+
+1. Deny by default. A request needs a listed method and path, and the agent's `scopes` claim must include that entry's tool.
+2. Spring Boot reads the file into typed settings, so there is no custom file parsing. A half written entry stops startup.
+3. The token check runs first, so a caller without a valid token learns nothing about the list.
+4. The file is packaged in the JAR. A change needs a reviewed commit, a rebuild and a restart.
+
 ## 2026-11-29: Tokens and login
 
 1. Claims: `sub`, `accountId`, `scopes` (the tools an agent is approved to use) and `exp`. The name `scopes` follows the project spec. Spring Security reads `scope` or `scp` as permissions by default, so using `scopes` for permissions would need extra setup.

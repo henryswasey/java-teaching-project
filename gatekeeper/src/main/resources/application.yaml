@@ -1,6 +1,9 @@
 spring:
   application:
     name: gatekeeper
+  config:
+    # Load the allowlist from its own file, so changes to it are easy to review.
+    import: classpath:allowlist.yml
   cloud:
     gateway:
       server:
