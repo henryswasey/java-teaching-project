@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-11-29: Build cache
+
+| Option | Verdict |
+|---|---|
+| `actions/cache` with `restore-keys` | Chosen. After a build file change it falls back to the most recent cache |
+| The cache setting built into `actions/setup-java` | Replaced. In four runs where a `pom.xml` changed, it restored no library cache |
+
+This reduces how much a release build downloads. It does not remove the chance of a rate limit.
+
 ## 2026-11-29: Releases and API versions
 
 1. `v1.0.0` is the system with only `/v1`. Adding `/v2` beside it is `v1.1.0`, because existing callers keep working. `v2.0.0` will be the release that removes `/v1`. This differs from the original project spec, which gave `/v2` the number `v2.0.0`.

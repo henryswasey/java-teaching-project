@@ -7,7 +7,7 @@ Build a small, working system that shows how a security proxy sits in front of a
 ## Current state (as of 2026-11-29)
 
 - **Phase:** Build step 8 complete. `v1.0.0` and `v1.1.0` are tagged and have GitHub release pages, with `v1.1.0` as Latest. Main is at `1.2.0-SNAPSHOT`. `/v1` is deprecated with a sunset of 2027-05-31.
-- **Open for the start of step 9:** GitHub builds have no saved library downloads when a `pom.xml` changes (seen in four such runs on 2026-11-29, while two runs without changes restored them). Release commits change those files, so releases download everything and can hit Maven Central's rate limit. Fix: let the cache fall back to the previous one, for example with `actions/cache` and `restore-keys`, and record the decision.
+- **To confirm:** the build cache now has a fallback. Check that the next build after a `pom.xml` change reports a restored cache.
 - **Still owed:** Docker Compose must keep port 8081 private, because the service trusts the identity header from anyone who can reach it.
 - **Next action:** Build step 9, after the learner confirms.
 
