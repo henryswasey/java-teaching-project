@@ -20,17 +20,32 @@ class RunbookV1ControllerTests {
 
     @Test
     void returnsAKnownRunbook() throws Exception {
-        mvc.perform(get("/v1/runbooks/restart-service"))
+        mvc.perform(get("/v1/runbooks/restart-service").header("X-Account-Id", "acct-100"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.owner").value("platform-team"));
     }
 
     @Test
     void returns404ForAnUnknownRunbook() throws Exception {
-        mvc.perform(get("/v1/runbooks/does-not-exist"))
+        mvc.perform(get("/v1/runbooks/does-not-exist").header("X-Account-Id", "acct-100"))
                 .andExpect(status().isNotFound());
     }
 
+    // Check the message text too: a status code alone would not prove it reaches callers.
+    @Test
+    void returns422WhenTheAccountHeaderIsMissing() throws Exception {
+        mvc.perform(get("/v1/runbooks/restart-service"))
+                .andExpect(status().is(422))
+                .andExpect(jsonPath("$.message").value("missing claim: accountId (header X-Account-Id)"));
+    }
+
+    @Test
+    void returns422WhenTheAccountHeaderIsBlank() throws Exception {
+        mvc.perform(get("/v1/runbooks/restart-service").header("X-Account-Id", "  "))
+                .andExpect(status().is(422));
+    }
+
+    // The health check needs no identity: the next test sends no header.
     @Test
     void reportsHealthy() throws Exception {
         mvc.perform(get("/actuator/health"))

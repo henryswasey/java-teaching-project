@@ -16,3 +16,5 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Token checks: requests without a valid, unexpired token get 401.
 - Allowlist in `allowlist.yml`: unlisted requests, and agents not approved for a tool, get 403 with the reason.
 - Test user `agent-tickets-only`.
+- Gatekeeper removes caller supplied identity headers and adds `X-Account-Id` and `X-Agent-Id` from the verified token.
+- The tool service returns 422 "missing claim" when `X-Account-Id` is missing. The health check does not need it.

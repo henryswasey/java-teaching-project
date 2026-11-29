@@ -10,7 +10,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
+import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpServer;
 
 import org.junit.jupiter.api.AfterAll;
@@ -34,6 +36,8 @@ class GatekeeperRoutingTests {
 
     // Every path the stand-in service receives is recorded here.
     private static final List<String> received = new CopyOnWriteArrayList<>();
+    // The headers of the latest request. Header names ignore capitals.
+    private static final AtomicReference<Headers> receivedHeaders = new AtomicReference<>();
     private static final HttpServer standIn = startStandIn();
 
     private static HttpServer startStandIn() {
@@ -41,6 +45,7 @@ class GatekeeperRoutingTests {
             HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             server.createContext("/", exchange -> {
                 received.add(exchange.getRequestURI().getPath());
+                receivedHeaders.set(exchange.getRequestHeaders());
                 byte[] body = "from the stand-in".getBytes(StandardCharsets.UTF_8);
                 exchange.sendResponseHeaders(200, body.length);
                 exchange.getResponseBody().write(body);
@@ -72,6 +77,7 @@ class GatekeeperRoutingTests {
     @BeforeEach
     void setUp() {
         received.clear();
+        receivedHeaders.set(null);
         client = WebTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
     }
 
@@ -137,6 +143,41 @@ class GatekeeperRoutingTests {
     void asksForATokenBeforeApplyingTheAllowlist() {
         client.get().uri("/not-listed").exchange().expectStatus().isUnauthorized();
         assertThat(received).isEmpty();
+    }
+
+    // Calls the allowed endpoint, with any extra headers the caller chooses to send.
+    private Headers forwardedHeaders(String agent, Map<String, String> sentByCaller) {
+        client.get().uri("/v1/runbooks/restart-service")
+                .headers(headers -> {
+                    headers.setBearerAuth(tokenFor(agent));
+                    sentByCaller.forEach(headers::add);
+                })
+                .exchange()
+                .expectStatus().isOk();
+        return receivedHeaders.get();
+    }
+
+    @Test
+    void addsIdentityHeadersFromTheToken() {
+        Headers headers = forwardedHeaders("agent-alpha", Map.of());
+        assertThat(headers.get("X-Account-Id")).containsExactly("acct-100");
+        assertThat(headers.get("X-Agent-Id")).containsExactly("agent-alpha");
+    }
+
+    @Test
+    void replacesIdentityHeadersSentByTheCaller() {
+        Headers headers = forwardedHeaders("agent-alpha",
+                Map.of("X-Account-Id", "acct-999", "x-agent-id", "someone-else"));
+        assertThat(headers.get("X-Account-Id")).containsExactly("acct-100");
+        assertThat(headers.get("X-Agent-Id")).containsExactly("agent-alpha");
+    }
+
+    // The important case: with no claim to put in its place, a fake header must still go.
+    @Test
+    void removesAFakeAccountWhenTheTokenHasNone() {
+        Headers headers = forwardedHeaders("agent-acquired", Map.of("x-account-id", "acct-999"));
+        assertThat(headers.get("X-Account-Id")).isNull();
+        assertThat(headers.get("X-Agent-Id")).containsExactly("agent-acquired");
     }
 
     @Test

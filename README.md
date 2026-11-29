@@ -6,7 +6,7 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Build step 5 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, forwards the rest and logs each request. It does **not** pass identity to the service or check for missing claims yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Build step 6 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, passes the caller's identity to the service as headers and logs each request. The service returns 422 if the account is missing. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 
 ## Build
 
@@ -27,8 +27,10 @@ java -jar service/target/service-0.0.1-SNAPSHOT.jar
 In a second terminal:
 
 ```bash
-curl http://localhost:8081/v1/runbooks/restart-service
+curl http://localhost:8081/v1/runbooks/restart-service -H 'X-Account-Id: acct-100'
 ```
+
+Without that header the service returns 422. It trusts the header without checking it, so **anyone who can reach port 8081 can claim any account**. Only Gatekeeper should be able to reach it.
 
 ```bash
 curl http://localhost:8081/actuator/health
@@ -64,7 +66,7 @@ The mock login asks for **no password**, so Gatekeeper only accepts calls from y
 |---|---|
 | `agent-alpha` | A complete token |
 | `agent-tickets-only` | A valid token that is not approved for `read_runbook` (403) |
-| `agent-acquired` | A valid token with no `accountId` |
+| `agent-acquired` | A valid token with no `accountId` (422 from the service) |
 | `agent-expired` | A token that is already expired |
 
 ### The allowlist

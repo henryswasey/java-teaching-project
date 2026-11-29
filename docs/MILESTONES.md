@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 6, identity headers
+
+Added identity headers in Gatekeeper and the 422 check in the service, with five new tests. On the running apps, a fake account header sent through Gatekeeper was replaced, the agent with no account got 422, and a direct call to the service with a fake header got 200.
+
 ## 2026-11-29: Build step 5, allowlist
 
 Added `allowlist.yml` and a 403 response that states the reason. Updated four tests that now get 403 for unlisted paths and added six tests. On the running app, one allowed request got 200, three blocked ones got 403, and a request with no token got 401.

@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-11-29: Identity headers
+
+| Option | Verdict |
+|---|---|
+| A Gateway global filter that removes, then adds, the headers | Chosen. It runs only for forwarded requests and can read the verified token |
+| Gateway's built in add and remove header settings in YAML | Passed over. Taking values from token claims needs code |
+
+1. `X-Account-Id` comes from `accountId`, and `X-Agent-Id` from `sub`.
+2. Caller supplied copies are always removed, including when the token has no `accountId`.
+3. The service requires only `X-Account-Id`. It checks this in one interceptor, so later API versions are covered too.
+4. The 422 body is written explicitly, because Spring leaves error messages out by default.
+5. Not changed: this step does not remove the `Authorization` header before forwarding. Whether a service should receive the token is a question for a real proxy team.
+
 ## 2026-11-29: Allowlist
 
 | Option | Verdict |
