@@ -140,6 +140,11 @@ class GatekeeperRoutingTests {
     }
 
     @Test
+    void acceptsAMethodWrittenInLowercase() {
+        assertThat(new AllowlistProperties.Endpoint("get", "/v1/things", "read_things").method()).isEqualTo("GET");
+    }
+
+    @Test
     void refusesAHalfWrittenAllowlistEntry() {
         assertThatThrownBy(() -> new AllowlistProperties.Endpoint("GET", "/v1/things", null))
                 .isInstanceOf(IllegalArgumentException.class);

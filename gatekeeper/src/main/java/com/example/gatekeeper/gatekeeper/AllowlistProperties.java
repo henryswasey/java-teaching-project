@@ -1,6 +1,7 @@
 package com.example.gatekeeper.gatekeeper;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -20,6 +21,8 @@ public record AllowlistProperties(List<Endpoint> endpoints) {
             if (isBlank(method) || isBlank(path) || isBlank(tool)) {
                 throw new IllegalArgumentException("Each allowlist entry needs a method, a path and a tool.");
             }
+            // Method names are case sensitive: "get" would never match a GET request.
+            method = method.trim().toUpperCase(Locale.ROOT);
         }
 
         private static boolean isBlank(String value) {

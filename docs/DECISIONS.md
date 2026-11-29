@@ -13,7 +13,8 @@ Newest first.
 1. Deny by default. A request needs a listed method and path, and the agent's `scopes` claim must include that entry's tool.
 2. Spring Boot reads the file into typed settings, so there is no custom file parsing. A half written entry stops startup.
 3. The token check runs first, so a caller without a valid token learns nothing about the list.
-4. The file is packaged in the JAR. A change needs a reviewed commit, a rebuild and a restart.
+4. Method names are converted to capitals, because a lowercase entry would silently never match.
+5. The file is packaged in the JAR. A change needs a reviewed commit, a rebuild and a restart.
 
 ## 2026-11-29: Tokens and login
 

@@ -9,6 +9,8 @@ Build a small, working system that shows how a security proxy sits in front of a
 - **Phase:** Build step 5 complete. Gatekeeper checks tokens (401), enforces `allowlist.yml` (403 with reason), forwards the rest and logs each decision. No identity headers or claim checks yet.
 - **Open for step 6:** the service's error messages are not included in responses. The 422 response must return "missing claim" on purpose, with a test for the text.
 - **Open for step 6:** `agent-acquired` currently gets through, by design, until claim checks exist.
+- **To verify in step 6:** caller supplied identity headers are removed even when the claim is missing; two service tests and the direct call examples change once the header is required; stop any running copy of the service before rebuilding it.
+- **Note for step 7:** `/v2` needs a new route (the current one matches `/v1/**`) and an allowlist entry.
 - **Next action:** Build step 6, after the learner confirms.
 
 ## Design
