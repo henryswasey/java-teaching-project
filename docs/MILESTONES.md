@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 9, lab checks
+
+Added Hurl checks for labs 1 to 5 and for the direct bypass. With both apps running, 14 lab requests and 2 bypass requests passed. A deliberately wrong expectation failed, and no token appeared in the detailed log. Also changed the build cache to fall back to the most recent one.
+
 ## 2026-11-29: Build step 8, release 1.1.0
 
 Released `v1.1.0` and published release pages for both versions. The first GitHub build of the release commit failed because Maven Central refused downloads with status 429. A rerun of the same commit passed, and only then was it tagged.

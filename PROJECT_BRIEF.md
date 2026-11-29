@@ -6,10 +6,9 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 8 complete. `v1.0.0` and `v1.1.0` are tagged and have GitHub release pages, with `v1.1.0` as Latest. Main is at `1.2.0-SNAPSHOT`. `/v1` is deprecated with a sunset of 2027-05-31.
-- **To confirm:** the build cache now has a fallback. Check that the next build after a `pom.xml` change reports a restored cache.
+- **Phase:** Build step 9 complete. Lab checks in `labs/` pass against the running apps. `v1.1.0` is the latest release, and main is at `1.2.0-SNAPSHOT`.
 - **Still owed:** Docker Compose must keep port 8081 private, because the service trusts the identity header from anyone who can reach it.
-- **Next action:** Build step 9, after the learner confirms.
+- **Next action:** Build step 10, after the learner confirms.
 
 ## Design
 
@@ -33,7 +32,7 @@ Two rules the design must keep:
 6. Copy claims into headers, and return 422 when a claim is missing.
 7. Tag `v1.0.0`. Add `/v2` with one breaking change, plus deprecation headers on `/v1`.
 8. Release `v1.1.0` and publish GitHub releases for both tags, with changelog entries that map features to versions. `v2.0.0` is saved for the release that removes `/v1`.
-9. Add `requests.http` covering every lab scenario.
+9. Add repeatable lab checks (`labs/requests.hurl`).
 10. Add Docker Compose.
 
 Notes for step 10: Docker Desktop must be running. Inside its container, Gatekeeper needs `SERVER_ADDRESS=0.0.0.0`. Publish it as `127.0.0.1:8080:8080`, because the login has no password. Do not publish port 8081. Set `TOOL_SERVICE_URL` to the service's container name, and load the secret from `.env`. Choose base images under the tool rule, and decide which address the service listens on.
@@ -41,7 +40,7 @@ Notes for step 10: Docker Desktop must be running. Inside its container, Gatekee
 ## Lab scenarios
 
 1. Happy path.
-2. Launch day block: a new endpoint missing from the allowlist (403).
+2. Launch day block: a new endpoint missing from the allowlist (403). The planned endpoint is `POST /v2/tickets` with tool `create_ticket`. The service does not have it yet, so build and prove it during the lab.
 3. Missing claim (422).
 4. Tampered or expired token (401).
 5. Breaking change and consumer migration.

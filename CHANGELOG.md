@@ -4,7 +4,9 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- Repeatable lab checks in `labs/`, run with Hurl.
 
 ## [1.1.0] - 2026-11-29
 

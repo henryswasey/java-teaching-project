@@ -75,6 +75,23 @@ The mock login asks for **no password**, so Gatekeeper only accepts calls from y
 
 [`allowlist.yml`](gatekeeper/src/main/resources/allowlist.yml) lists each permitted method and path, plus the tool an agent needs. Anything else gets 403 with the reason. The file is packaged inside the JAR, so a change takes effect after you rebuild and restart Gatekeeper.
 
+## Run the lab checks
+
+The checks use [Hurl](https://hurl.dev), which sends requests and compares each response with what is expected. On a Mac, install it with `brew install hurl`.
+
+With both apps running, from the project folder:
+
+```bash
+hurl --test labs/requests.hurl
+```
+
+| File | What it checks |
+|---|---|
+| [`labs/requests.hurl`](labs/requests.hurl) | Labs 1 to 5, all through Gatekeeper |
+| [`labs/bypass.hurl`](labs/bypass.hurl) | Direct calls to the service. Expected to fail to connect once port 8081 is private |
+
+Lab 6 is about release notes: see the [changelog](CHANGELOG.md).
+
 ## API versions
 
 | Version | Status | Field naming the owner |
@@ -92,6 +109,7 @@ Every `/v1` response from the tool service carries `Deprecation`, `Sunset` and `
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions and the options that were passed over |
 | `gatekeeper/` | The security proxy module |
 | `service/` | The tool service module |
+| `labs/` | Repeatable checks for the lab scenarios |
 | [CHANGELOG.md](CHANGELOG.md) | Changes by release |
 | [docs/MILESTONES.md](docs/MILESTONES.md) | Completed work |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents working in this repo |

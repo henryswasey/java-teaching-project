@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-11-29: Tool for lab checks
+
+| Option | Verdict |
+|---|---|
+| Hurl 8.1.0 (Apache-2.0, from Homebrew) | Chosen. Requests and expected results in one readable file, and it reports pass or fail |
+| A bash and curl script | Passed over. No install, but the checking code would be custom and harder to read |
+| `requests.http` with an editor extension | Passed over. No suitable extension was installed, and automatic checks depend on the extension |
+
+1. The file is `labs/requests.hurl` rather than the `requests.http` named in the project spec.
+2. Direct calls to the service are in a separate file, because they should stop working once port 8081 is private.
+3. Saved tokens are marked `redact`, which hid them in Hurl's most detailed log.
+
 ## 2026-11-29: Build cache
 
 | Option | Verdict |
