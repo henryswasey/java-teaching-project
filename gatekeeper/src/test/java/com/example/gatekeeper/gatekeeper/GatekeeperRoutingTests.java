@@ -198,6 +198,14 @@ class GatekeeperRoutingTests {
         assertThat(receivedHeaders.get().get("X-Account-Id")).containsExactly("acct-100");
     }
 
+    // Records what the system does today, not what it should do: the service receives
+    // the caller's token. Whether it should is a question for the proxy team.
+    @Test
+    void currentlyForwardsTheAuthorizationHeader() {
+        Headers headers = forwardedHeaders("agent-alpha", Map.of());
+        assertThat(headers.getFirst("Authorization")).startsWith("Bearer ");
+    }
+
     @Test
     void acceptsAMethodWrittenInLowercase() {
         assertThat(new AllowlistProperties.Endpoint("get", "/v1/things", "read_things").method()).isEqualTo("GET");

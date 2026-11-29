@@ -73,3 +73,4 @@ Glossary and request flow diagram in the README, five quiz questions with hidden
 10. What stops another system on the same network from calling the service with a made up identity header? Examples of controls: network policy, mutual TLS, or the service checking the token itself.
 11. Who updates the base images, and how often?
 12. Can one request be followed from the gateway to the service? Neither log line records a shared request ID today.
+13. What does the gateway add to or change in responses, such as caching headers?

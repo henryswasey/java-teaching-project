@@ -29,7 +29,7 @@ curl -i http://localhost:8080/v2/runbooks/restart-service -H "Authorization: Bea
 See what both apps recorded:
 
 ```bash
-docker compose logs --since 2m | grep -E 'RequestLogFilter|RequiredIdentityInterceptor'
+docker compose logs --tail 20 | grep -E 'RequestLogFilter|RequiredIdentityInterceptor'
 ```
 
 ## The request path
@@ -77,7 +77,8 @@ For `/v1` requests, the service also adds retirement headers just before stop 6.
 3. The two apps share no request ID. Matching their lines relies on time and agent name, which would be unreliable with many requests at once.
 4. The combined log output is grouped by app, so read the timestamps. Log times here are in UTC.
 5. The service writes its line when the request arrives. Gatekeeper writes its line when the response goes out.
-6. Not verified: this step does not remove the `Authorization` header, so the service probably receives the token too.
+6. Gatekeeper forwards the `Authorization` header, so the service receives the token too. A test records this. Whether the service should get it is a question for a proxy team.
+7. Gatekeeper changes responses too. In this run the reply carried security and caching headers such as `Cache-Control: no-cache, no-store` that the tool service has no code to set. They are likely Spring Security's defaults.
 
 ## Say it like a TPM
 
