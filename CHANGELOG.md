@@ -4,7 +4,17 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `GET /v2/runbooks/{id}`, with a route and an allowlist entry in Gatekeeper.
+
+### Changed
+
+- In `/v2`, the field `owner` is renamed to `ownerTeam`. `/v1` is unchanged, so existing callers keep working.
+
+### Deprecated
+
+- `/v1`, as of 2026-11-29, with a planned sunset of 2027-05-31. Responses from the service carry `Deprecation`, `Sunset` and `Link` headers. To move, call `/v2` and read `ownerTeam` instead of `owner`.
 
 ## [1.0.0] - 2026-11-29
 

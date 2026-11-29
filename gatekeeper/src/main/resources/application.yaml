@@ -14,8 +14,8 @@ spring:
               # Destination. Uses TOOL_SERVICE_URL if it is set, otherwise the local address.
               uri: ${TOOL_SERVICE_URL:http://localhost:8081}
               predicates:
-                # Match rule: only paths that start with /v1/
-                - Path=/v1/**
+                # Match rule: only paths that start with /v1/ or /v2/
+                - Path=/v1/**,/v2/**
 
 # Callers use Gatekeeper on 8080.
 server:

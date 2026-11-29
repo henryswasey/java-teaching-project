@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 7, second API version
+
+Tagged `v1.0.0` after its GitHub build passed. Added `/v2` with the renamed `ownerTeam` field and deprecation headers on `/v1`, with seven new tests. Checked both versions through Gatekeeper on the running apps.
+
 ## 2026-11-29: Build step 6, identity headers
 
 Added identity headers in Gatekeeper and the 422 check in the service, with five new tests. On the running apps, a fake account header sent through Gatekeeper was replaced, the agent with no account got 422, and a direct call to the service with a fake header got 200.

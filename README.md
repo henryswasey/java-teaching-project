@@ -6,7 +6,9 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Build step 6 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, passes the caller's identity to the service as headers and logs each request. The service returns 422 if the account is missing. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Latest release: `v1.0.0`. The main branch is working toward `v1.1.0`.
+
+Build step 7 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, passes the caller's identity to the service as headers and logs each request. The service returns 422 if the account is missing. The API has two versions, `/v1` (deprecated) and `/v2`. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 
 ## Build
 
@@ -72,6 +74,15 @@ The mock login asks for **no password**, so Gatekeeper only accepts calls from y
 ### The allowlist
 
 [`allowlist.yml`](gatekeeper/src/main/resources/allowlist.yml) lists each permitted method and path, plus the tool an agent needs. Anything else gets 403 with the reason. The file is packaged inside the JAR, so a change takes effect after you rebuild and restart Gatekeeper.
+
+## API versions
+
+| Version | Status | Field naming the owner |
+|---|---|---|
+| `/v1/runbooks/{id}` | Deprecated on 2026-11-29. Planned sunset 2027-05-31 | `owner` |
+| `/v2/runbooks/{id}` | Current | `ownerTeam` |
+
+Every `/v1` response from the tool service carries `Deprecation`, `Sunset` and `Link` headers. Responses that Gatekeeper rejects itself (401 and 403) do not reach the service, so they do not carry them.
 
 ## Contents
 

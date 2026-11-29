@@ -8,3 +8,6 @@ allowlist:
     - method: GET
       path: /v1/runbooks/{id}
       tool: read_runbook
+    - method: GET
+      path: /v2/runbooks/{id}
+      tool: read_runbook

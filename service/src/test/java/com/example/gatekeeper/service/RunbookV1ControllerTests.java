@@ -22,7 +22,8 @@ class RunbookV1ControllerTests {
     void returnsAKnownRunbook() throws Exception {
         mvc.perform(get("/v1/runbooks/restart-service").header("X-Account-Id", "acct-100"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.owner").value("platform-team"));
+                .andExpect(jsonPath("$.owner").value("platform-team"))
+                .andExpect(jsonPath("$.ownerTeam").doesNotExist());
     }
 
     @Test

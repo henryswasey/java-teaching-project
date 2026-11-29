@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-11-29: Releases and API versions
+
+1. `v1.0.0` is the system with only `/v1`. Adding `/v2` beside it is `v1.1.0`, because existing callers keep working. `v2.0.0` will be the release that removes `/v1`. This differs from the original project spec, which gave `/v2` the number `v2.0.0`.
+2. A release is tagged only after the GitHub build passes on that commit.
+3. Maven's version matches the tag at release time and ends in `-SNAPSHOT` in between. It is set with the Maven Versions plugin.
+4. JAR files have fixed names, so run commands do not change between releases.
+5. `/v1` is deprecated on 2026-11-29 with a sunset of 2027-05-31, about six months of overlap. Header formats follow RFC 9745 (Deprecation) and RFC 8594 (Sunset), and `Link` with `successor-version` points to the replacement.
+6. The headers are added in one interceptor, so errors under `/v1` carry them too.
+
 ## 2026-11-29: Identity headers
 
 | Option | Verdict |

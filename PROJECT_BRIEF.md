@@ -6,10 +6,9 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 6 complete. Gatekeeper passes verified identity to the service as headers, and the service returns 422 when the account is missing. Only one API version exists.
+- **Phase:** Build step 7 complete. `v1.0.0` is tagged. Main is at `1.1.0-SNAPSHOT` with `/v2` added and `/v1` deprecated (sunset 2027-05-31).
 - **Still owed:** Docker Compose must keep port 8081 private, because the service trusts the identity header from anyone who can reach it.
-- **Note for step 7:** `/v2` needs a new route (the current one matches `/v1/**`) and an allowlist entry.
-- **Next action:** Build step 7, after the learner confirms.
+- **Next action:** Build step 8, after the learner confirms.
 
 ## Design
 
@@ -31,11 +30,12 @@ Two rules the design must keep:
 4. Add the mock `/login` and token validation (401).
 5. Add `allowlist.yml` (403).
 6. Copy claims into headers, and return 422 when a claim is missing.
-7. Add `/v2` with one breaking change, plus deprecation headers on `/v1`. Settle release numbers here, and tag `v1.0.0` before adding `/v2`.
-8. Publish releases with changelog entries that map features to versions.
+7. Tag `v1.0.0`. Add `/v2` with one breaking change, plus deprecation headers on `/v1`.
+8. Release `v1.1.0` and publish GitHub releases for both tags, with changelog entries that map features to versions. `v2.0.0` is saved for the release that removes `/v1`.
 9. Add `requests.http` covering every lab scenario.
+10. Add Docker Compose.
 
-Also: Docker Compose to start both apps.
+Notes for step 10: Docker Desktop must be running. Inside its container, Gatekeeper needs `SERVER_ADDRESS=0.0.0.0`. Publish it as `127.0.0.1:8080:8080`, because the login has no password. Do not publish port 8081. Set `TOOL_SERVICE_URL` to the service's container name, and load the secret from `.env`. Choose base images under the tool rule, and decide which address the service listens on.
 
 ## Lab scenarios
 

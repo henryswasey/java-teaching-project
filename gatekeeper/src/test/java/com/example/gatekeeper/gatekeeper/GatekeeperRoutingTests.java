@@ -187,6 +187,17 @@ class GatekeeperRoutingTests {
         assertThat(new IdentityHeadersFilter().getOrder()).isLessThan(NettyRoutingFilter.ORDER);
     }
 
+    // v2 needs both a route and an allowlist entry.
+    @Test
+    void forwardsVersion2Requests() {
+        client.get().uri("/v2/runbooks/restart-service")
+                .headers(headers -> headers.setBearerAuth(tokenFor("agent-alpha")))
+                .exchange()
+                .expectStatus().isOk();
+        assertThat(received).containsExactly("/v2/runbooks/restart-service");
+        assertThat(receivedHeaders.get().get("X-Account-Id")).containsExactly("acct-100");
+    }
+
     @Test
     void acceptsAMethodWrittenInLowercase() {
         assertThat(new AllowlistProperties.Endpoint("get", "/v1/things", "read_things").method()).isEqualTo("GET");
