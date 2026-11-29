@@ -6,8 +6,8 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Setup complete. No application code yet.
-- **Next action:** Build step 1, after the learner confirms.
+- **Phase:** Build step 1 complete. Both modules build and their startup tests pass. No features yet.
+- **Next action:** Build step 2, after the learner confirms.
 
 ## Design
 

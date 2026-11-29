@@ -6,7 +6,15 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Setup is complete. No application code yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Build step 1 is complete: both modules build, with no features yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+
+## Build
+
+You need Java 21. The Maven wrapper downloads the build tool for you.
+
+```bash
+./mvnw clean verify
+```
 
 ## Contents
 
@@ -14,6 +22,9 @@ Setup is complete. No application code yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF
 |---|---|
 | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | Current state, plan and next action |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions and the options that were passed over |
+| `gatekeeper/` | The security proxy module |
+| `service/` | The tool service module |
+| [CHANGELOG.md](CHANGELOG.md) | Changes by release |
 | [docs/MILESTONES.md](docs/MILESTONES.md) | Completed work |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents working in this repo |
 

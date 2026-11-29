@@ -10,6 +10,7 @@ Read [PROJECT_BRIEF.md](PROJECT_BRIEF.md) first, then [docs/DECISIONS.md](docs/D
 4. Keep code minimal and readable. Comment the parts that matter for learning.
 5. Use no real company, team or product names for the pretend business. The proxy is called Gatekeeper. Naming the real open source tools in the stack is fine.
 6. After each lab scenario, give a three line "Say it like a TPM" summary.
+7. Use program management language and analogies, and always name the real engineering term each one stands for.
 
 ## Safety rules
 
