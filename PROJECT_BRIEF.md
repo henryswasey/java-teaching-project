@@ -10,7 +10,7 @@ Build a small, working system that shows how a security proxy sits in front of a
 - **To confirm:** the build cache now has a fallback. Check that the next build after a `pom.xml` change reports a restored cache.
 - **Known limit:** containers on the same network can still call the service with a made up identity header.
 - **Measured:** rebuilding, testing and restarting Gatekeeper, then passing all lab checks, took 16.5 seconds on the development Mac, with no code change. Review and approval time is not included.
-- **Next action:** Lab scenario 1, after the learner confirms.
+- **Next action:** Lab scenario 2, after the learner confirms. Lab 1 is written up in `labs/01-happy-path.md`.
 
 ## Design
 

@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Lab 1, happy path
+
+Traced a successful request through both apps with Docker Compose, checked the order of the checks against the code and wrote the walkthrough with a sequence diagram.
+
 ## 2026-11-29: Build step 10, Docker Compose
 
 Added the Dockerfile and Compose file. With the containers running, 14 lab requests passed through Gatekeeper, direct calls from the Mac to port 8081 failed to connect, and a call from inside the network with a made up account header still got 200. Blanked the sample secret.

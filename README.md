@@ -123,6 +123,8 @@ hurl --test labs/requests.hurl
 
 Lab 6 is about release notes: see the [changelog](CHANGELOG.md).
 
+Guided walkthroughs: [Lab 1, happy path](labs/01-happy-path.md).
+
 ## API versions
 
 | Version | Status | Field naming the owner |
