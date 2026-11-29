@@ -11,6 +11,7 @@ Read [PROJECT_BRIEF.md](PROJECT_BRIEF.md) first, then [docs/DECISIONS.md](docs/D
 5. Use no real company, team or product names for the pretend business. The proxy is called Gatekeeper. Naming the real open source tools in the stack is fine.
 6. After each lab scenario, give a three line "Say it like a TPM" summary.
 7. Use program management language and analogies, and always name the real engineering term each one stands for.
+8. Define every engineering term when you use it, including Java specific ones such as servlet. Assume the learner has only passing knowledge.
 
 ## Safety rules
 

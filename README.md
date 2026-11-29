@@ -6,7 +6,7 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Build step 1 is complete: both modules build, with no features yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Build step 2 is complete: the tool service returns a sample runbook. Gatekeeper has no features yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 
 ## Build
 
@@ -15,6 +15,26 @@ You need Java 21. The Maven wrapper downloads the build tool for you.
 ```bash
 ./mvnw clean verify
 ```
+
+## Try the tool service
+
+Build first, then start the service:
+
+```bash
+java -jar service/target/service-0.0.1-SNAPSHOT.jar
+```
+
+In a second terminal:
+
+```bash
+curl http://localhost:8081/v1/runbooks/restart-service
+```
+
+```bash
+curl http://localhost:8081/actuator/health
+```
+
+Press Ctrl+C in the first terminal to stop it.
 
 ## Contents
 

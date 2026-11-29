@@ -1,3 +1,7 @@
 spring:
   application:
     name: service
+
+# Gatekeeper will use 8080, so the tool service takes 8081.
+server:
+  port: 8081

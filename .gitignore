@@ -5,7 +5,7 @@ target/
 .env
 .env.*
 !.env.example
-.claude/settings.local.json
+.claude/
 
 # Personal data and logs
 data/
