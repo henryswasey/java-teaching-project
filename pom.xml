@@ -14,8 +14,8 @@
 
     <groupId>com.example.gatekeeper</groupId>
     <artifactId>gatekeeper-parent</artifactId>
-    <!-- SNAPSHOT means "work in progress, not yet released". -->
-    <version>0.0.1-SNAPSHOT</version>
+    <!-- A "-SNAPSHOT" ending means work in progress. Without it, this is a release. -->
+    <version>1.0.0</version>
     <!-- "pom" means this project builds no program of its own. -->
     <packaging>pom</packaging>
 

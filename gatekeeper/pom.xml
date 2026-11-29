@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.example.gatekeeper</groupId>
         <artifactId>gatekeeper-parent</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>1.0.0</version>
     </parent>
 
     <artifactId>gatekeeper</artifactId>
@@ -35,6 +35,8 @@
     </dependencies>
 
     <build>
+        <!-- A fixed JAR name, so start commands stay the same in every release. -->
+        <finalName>gatekeeper</finalName>
         <plugins>
             <!-- Packages the module as an executable JAR. -->
             <plugin>

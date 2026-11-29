@@ -21,7 +21,7 @@ You need Java 21. The Maven wrapper downloads the build tool for you.
 Build first, then start the service:
 
 ```bash
-java -jar service/target/service-0.0.1-SNAPSHOT.jar
+java -jar service/target/service.jar
 ```
 
 In a second terminal:
@@ -47,7 +47,7 @@ export GATEKEEPER_JWT_SECRET="$(openssl rand -hex 32)"
 ```
 
 ```bash
-java -jar gatekeeper/target/gatekeeper-0.0.1-SNAPSHOT.jar
+java -jar gatekeeper/target/gatekeeper.jar
 ```
 
 In a third terminal, log in as a pretend agent and keep the token:

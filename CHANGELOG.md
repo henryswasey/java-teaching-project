@@ -4,6 +4,12 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [1.0.0] - 2026-11-29
+
+First release: one API version, `/v1`, behind Gatekeeper.
+
 ### Added
 
 - Project skeleton: a parent Maven build with two modules, `gatekeeper` and `service`.
