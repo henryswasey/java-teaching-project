@@ -17,3 +17,6 @@ spring:
 # Callers use Gatekeeper on 8080.
 server:
   port: 8080
+  # Only accept calls from this computer, because the mock login has no password.
+  # Set SERVER_ADDRESS to override this, for example inside Docker.
+  address: 127.0.0.1

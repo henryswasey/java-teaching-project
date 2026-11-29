@@ -1,0 +1,2 @@
+# Used by tests only. A fake value that is safe to publish.
+GATEKEEPER_JWT_SECRET: fake-test-only-secret-never-use-for-real

@@ -11,4 +11,6 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 - Tool service on port 8081 with `GET /v1/runbooks/{id}` and a health check.
 - GitHub Actions workflow that builds and tests each push.
 - Gatekeeper on port 8080 with one route that forwards `/v1/**` to the tool service.
-- Request log line with method, path and status.
+- Request log line with user, method, path, status, decision and reason.
+- Mock `POST /login` that returns a signed token (JWT) for three test users.
+- Token checks: requests without a valid, unexpired token get 401.

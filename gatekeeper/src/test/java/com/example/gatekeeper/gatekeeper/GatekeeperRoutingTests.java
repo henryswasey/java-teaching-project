@@ -7,6 +7,7 @@ import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.sun.net.httpserver.HttpServer;
@@ -16,6 +17,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.reactive.server.WebTestClient;
@@ -67,9 +69,21 @@ class GatekeeperRoutingTests {
         client = WebTestClient.bindToServer().baseUrl("http://localhost:" + port).build();
     }
 
+    private String tokenFor(String username) {
+        return client.post().uri("/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(Map.of("username", username))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(LoginController.LoginResponse.class)
+                .returnResult().getResponseBody().token();
+    }
+
     @Test
     void forwardsMatchingRequests() {
-        client.get().uri("/v1/runbooks/restart-service").exchange()
+        client.get().uri("/v1/runbooks/restart-service")
+                .headers(headers -> headers.setBearerAuth(tokenFor("agent-alpha")))
+                .exchange()
                 .expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("from the stand-in");
         assertThat(received).containsExactly("/v1/runbooks/restart-service");
@@ -77,7 +91,9 @@ class GatekeeperRoutingTests {
 
     @Test
     void doesNotForwardUnmatchedRequests() {
-        client.get().uri("/actuator/health").exchange()
+        client.get().uri("/actuator/health")
+                .headers(headers -> headers.setBearerAuth(tokenFor("agent-alpha")))
+                .exchange()
                 .expectStatus().isNotFound();
         assertThat(received).isEmpty();
     }

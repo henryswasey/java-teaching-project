@@ -1,5 +1,9 @@
 # Milestones
 
+## 2026-11-29: Build step 4, login and token checks
+
+Added the mock login, token validation, the caller and decision in the request log, and 11 security tests. On the running app, a good token got 200, and missing, expired and altered tokens got 401.
+
 ## 2026-11-29: Build step 3, first route
 
 Added one Gateway route, a request log filter and two routing tests that use a stand-in service. A call through port 8080 returned the same runbook as a direct call to 8081, and Gatekeeper logged it.

@@ -6,7 +6,7 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Build step 3 is complete: Gatekeeper forwards `/v1/` requests to the tool service and logs them. It does **not** check identity or enforce an allowlist yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
+Build step 4 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, forwards `/v1/` requests and logs each one. It does **not** enforce an allowlist or check claims yet. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 
 ## Build
 
@@ -38,17 +38,33 @@ Press Ctrl+C in the first terminal to stop it.
 
 ## Try it through Gatekeeper
 
-Leave the tool service running. In a second terminal, start Gatekeeper:
+Leave the tool service running. In a second terminal, set a random signing secret and start Gatekeeper. It refuses to start without one.
+
+```bash
+export GATEKEEPER_JWT_SECRET="$(openssl rand -hex 32)"
+```
 
 ```bash
 java -jar gatekeeper/target/gatekeeper-0.0.1-SNAPSHOT.jar
 ```
 
-In a third terminal, call port 8080:
+In a third terminal, log in as a pretend agent and keep the token:
 
 ```bash
-curl -i http://localhost:8080/v1/runbooks/restart-service
+TOKEN=$(curl -s -X POST http://localhost:8080/login -H 'Content-Type: application/json' -d '{"username":"agent-alpha"}' | cut -d '"' -f 4)
 ```
+
+```bash
+curl -i http://localhost:8080/v1/runbooks/restart-service -H "Authorization: Bearer $TOKEN"
+```
+
+The mock login asks for **no password**, so Gatekeeper only accepts calls from your own computer by default.
+
+| Test user | What it shows |
+|---|---|
+| `agent-alpha` | A complete token |
+| `agent-acquired` | A valid token with no `accountId` |
+| `agent-expired` | A token that is already expired |
 
 ## Contents
 

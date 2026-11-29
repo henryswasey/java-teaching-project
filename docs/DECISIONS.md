@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-11-29: Tokens and login
+
+1. Claims: `sub`, `accountId`, `scopes` (the tools an agent is approved to use) and `exp`. The name `scopes` follows the project spec. Spring Security reads `scope` or `scp` as permissions by default, so using `scopes` for permissions would need extra setup.
+2. Every token must have `exp`. Spring Security's default checks reject expired tokens but accept a token with no expiry, so Gatekeeper adds that rule.
+3. The default 60 second allowance for clock differences stays.
+4. Gatekeeper fails closed: it will not start without a secret of at least 32 bytes.
+5. CSRF protection is off, because callers send bearer tokens that a browser does not attach by itself.
+6. The mock login has no password, so Gatekeeper listens only on 127.0.0.1 unless `SERVER_ADDRESS` is set.
+
 ## 2026-11-29: Toolchain
 
 | Need | Choice | Passed over | Why |

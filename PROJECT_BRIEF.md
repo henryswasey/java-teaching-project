@@ -6,11 +6,11 @@ Build a small, working system that shows how a security proxy sits in front of a
 
 ## Current state (as of 2026-11-29)
 
-- **Phase:** Build step 3 complete. Gatekeeper forwards `/v1/**` to the tool service and logs each request. No token check or allowlist yet.
+- **Phase:** Build step 4 complete. Gatekeeper issues mock tokens, returns 401 for bad or expired ones, forwards `/v1/**` and logs each request with its decision. No allowlist or claim checks yet.
+- **Open for step 5:** the request log must record the allowlist decision and reason.
 - **Open for step 6:** the service's error messages are not included in responses. The 422 response must return "missing claim" on purpose, with a test for the text.
-- **Open for steps 4 and 5:** the request log must also record the user (step 4) and the decision with its reason (steps 4 and 5).
-- **To verify with tests in step 4:** blocked requests are still logged (filter order), `POST /login` is not stopped by CSRF protection, and Gatekeeper refuses to start without `GATEKEEPER_JWT_SECRET` while CI uses a fake test value.
-- **Next action:** Build step 4, after the learner confirms.
+- **Open for step 6:** `agent-acquired` currently gets through, by design, until claim checks exist.
+- **Next action:** Build step 5, after the learner confirms.
 
 ## Design
 
