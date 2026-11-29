@@ -24,7 +24,7 @@ Two rules the design must keep:
 ## Build steps
 
 1. Scaffold two Maven modules (`gatekeeper`, `service`) and `CHANGELOG.md`.
-2. Build the tool service with `/v1` and a health endpoint. Call it directly.
+2. Build the tool service with `/v1` and a health endpoint. Call it directly. Then add a GitHub Actions build.
 3. Build Gatekeeper with one route to the service.
 4. Add the mock `/login` and token validation (401).
 5. Add `allowlist.yml` (403).
@@ -33,7 +33,7 @@ Two rules the design must keep:
 8. Publish releases with changelog entries that map features to versions.
 9. Add `requests.http` covering every lab scenario.
 
-Also: a GitHub Actions build, and Docker Compose to start both apps.
+Also: Docker Compose to start both apps.
 
 ## Lab scenarios
 
