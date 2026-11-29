@@ -6,7 +6,7 @@ This is a learning exercise. **Do not use it in production.**
 
 ## Status
 
-Latest release: `v1.0.0`. The main branch is working toward `v1.1.0`.
+Latest release: [`v1.1.0`](https://github.com/henryswasey/java-teaching-project/releases/tag/v1.1.0). See the [changelog](CHANGELOG.md) for what shipped in each version.
 
 Build step 7 is complete: Gatekeeper issues mock login tokens, rejects bad or expired ones, blocks anything not on the allowlist, passes the caller's identity to the service as headers and logs each request. The service returns 422 if the account is missing. The API has two versions, `/v1` (deprecated) and `/v2`. See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the current step.
 

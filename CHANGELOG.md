@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases will use [Semantic Versioning](https://semver.org/).
+All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+Nothing yet.
+
+## [1.1.0] - 2026-11-29
+
+Adds `/v2` and deprecates `/v1`. Existing `/v1` callers keep working.
 
 ### Added
 
@@ -34,3 +40,7 @@ First release: one API version, `/v1`, behind Gatekeeper.
 - Test user `agent-tickets-only`.
 - Gatekeeper removes caller supplied identity headers and adds `X-Account-Id` and `X-Agent-Id` from the verified token.
 - The tool service returns 422 "missing claim" when `X-Account-Id` is missing. The health check does not need it.
+
+[Unreleased]: https://github.com/henryswasey/java-teaching-project/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/henryswasey/java-teaching-project/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/henryswasey/java-teaching-project/releases/tag/v1.0.0
