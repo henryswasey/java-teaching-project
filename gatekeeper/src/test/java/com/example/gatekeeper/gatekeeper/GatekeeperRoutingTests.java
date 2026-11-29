@@ -23,6 +23,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.cloud.gateway.filter.NettyRoutingFilter;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -178,6 +179,12 @@ class GatekeeperRoutingTests {
         Headers headers = forwardedHeaders("agent-acquired", Map.of("x-account-id", "acct-999"));
         assertThat(headers.get("X-Account-Id")).isNull();
         assertThat(headers.get("X-Agent-Id")).containsExactly("agent-acquired");
+    }
+
+    // The headers must be cleaned before Gateway sends the request.
+    @Test
+    void cleansHeadersBeforeTheRequestIsSent() {
+        assertThat(new IdentityHeadersFilter().getOrder()).isLessThan(NettyRoutingFilter.ORDER);
     }
 
     @Test
